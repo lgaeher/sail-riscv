@@ -9,6 +9,7 @@ license: "BSD-2-Clause"
 dev-repo: "git+https://github.com/riscv/sail-riscv.git"
 build: [
   # Turn off all downloads for sandboxing; they're not required for the Rocq build anyway
+  ["cmake" "-E" "rm" "-rf" "build"]
   ["cmake" "-S" "." "-B" "build" "-DCMAKE_BUILD_TYPE=RelWithDebInfo" "-DDOWNLOAD_GMP=FALSE" "-DDOWNLOAD_JSONCONS=FALSE" "-DDOWNLOAD_CLI11=FALSE"]
   ["cmake" "--build" "build" "--target" "build_rocq_rv64d" "build_rocq_rv32d"]
 ]
@@ -17,19 +18,33 @@ install: [
   ["sh" "-c" "install build/rocq/* `coqc -where`/user-contrib/Riscv"]
 ]
 depends: [
-  "sail" {>= "0.20.2"}
-  "sail_c_backend" {>= "0.20.2"}
-  "sail_coq_backend" {>= "0.20.2"}
-  "sail_doc_backend" {>= "0.20.2"}
-  "sail_latex_backend" {>= "0.20.2"}
-  "sail_lean_backend" {>= "0.20.2"}
-  "sail_lem_backend" {>= "0.20.2"}
-  "sail_smt_backend" {>= "0.20.2"}
-  "sail_sv_backend" {>= "0.20.2"}
-  "sail_ocaml_backend" {>= "0.20.2"}
-  "sail_output" {>= "0.20.2"}
-  "coq-sail-stdpp" {>= "0.20.2"}
+  "sail"
+  "sail_c_backend"
+  "sail_coq_backend"
+  "sail_doc_backend"
+  "sail_latex_backend"
+  "sail_lean_backend"
+  "sail_lem_backend"
+  "sail_smt_backend"
+  "sail_sv_backend"
+  "sail_ocaml_backend"
+  "sail_output"
+  "rocq-sail-stdpp"
   "conf-cmake"
+]
+pin-depends: [
+  ["sail.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_c_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_coq_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_doc_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_latex_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_lean_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_lem_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_smt_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_sv_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_ocaml_backend.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["sail_output.dev" "git+https://github.com/rems-project/sail#1d30fd5e00610fdac515fe0d3df6503be8ed82a3"]
+  ["rocq-sail-stdpp.dev" "git+https://github.com/rems-project/coq-sail#404b9146eb5230ef6f2fa4a5f35ae7936f72f548"]
 ]
 synopsis:
   "A model of the RISC-V instruction set architecture in Rocq, generated from Sail"
